@@ -60,25 +60,26 @@
   /* Preloader: gradient shifts through the site's main colors, crimson dominant */
   #preloader{
     position:fixed; inset:0; z-index:999;
-    background:linear-gradient(120deg, #0D0D12 0%, #FF6115 22%, #FF8547 38%, #FF6115 54%, #0D0D12 72%, #FFFCF4 88%, #0D0D12 100%);
+    background:linear-gradient(120deg, #0D0D12 0%, #2B3BFF 22%, #5C68FF 38%, #2B3BFF 54%, #0D0D12 72%, #FFFCF4 88%, #0D0D12 100%);
     background-size:300% 300%;
-    animation:preloaderShift 4s ease-in-out infinite;
+    animation:preloaderShift 2s ease-in-out infinite, preloaderOut .25s ease .75s forwards;
     display:flex; align-items:center; justify-content:center; flex-direction:column; gap:22px;
   }
   @keyframes preloaderShift{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+  @keyframes preloaderOut{ to{opacity:0; visibility:hidden;} }
   .spinner{width:44px; height:44px; border-radius:50%; border:3px solid rgba(255,255,255,.25); border-top-color:#fff; animation:spin .9s linear infinite;}
   @keyframes spin{ to{transform:rotate(360deg);} }
   .preloader-word{
     font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:.03em;
     font-size:clamp(26px,6vw,44px); color:#fff; text-shadow:0 4px 18px rgba(0,0,0,.35);
     opacity:0; transform:scale(.7) translateY(14px);
-    animation:wordEntrance .6s ease-out .1s forwards;
+    animation:wordEntrance .4s ease-out forwards;
   }
   .preloader-word .pw-inner{display:inline-block; animation:wordTilt 3s ease-in-out .8s infinite;}
   @keyframes wordEntrance{ to{opacity:1; transform:scale(1) translateY(0);} }
   @keyframes wordTilt{ 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(2.5deg);} }
   @media (prefers-reduced-motion: reduce){
-    #preloader{animation:none; background:var(--ink);}
+    #preloader{animation:preloaderOut .25s ease .75s forwards; background:var(--ink);}
     .spinner{animation-duration:1.4s;}
     .preloader-word{animation-duration:.4s;}
     .preloader-word .pw-inner{animation:none;}
@@ -105,10 +106,10 @@
   #floatWhatsapp{
     position:fixed; bottom:22px; right:22px; z-index:150;
     width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:var(--crimson); color:#fff; box-shadow:0 10px 24px rgba(255,97,21,.35);
+    background:var(--crimson); color:#fff; box-shadow:0 10px 24px rgba(43,59,255,.35);
     transition:transform .15s ease, box-shadow .15s ease;
   }
-  #floatWhatsapp:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 14px 28px rgba(255,97,21,.4);}
+  #floatWhatsapp:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 14px 28px rgba(43,59,255,.4);}
   #floatWhatsapp svg{width:26px; height:26px;}
   @media (max-width:640px){ #backBtn{top:78px;} #floatWhatsapp{width:50px; height:50px; bottom:16px; right:16px;} }
 
@@ -126,7 +127,7 @@
     border:1.5px solid transparent;
   }
   .btn-primary{background:var(--crimson); color:#fff;}
-  .btn-primary:hover{background:var(--crimson-dark); transform:translateY(-2px) scale(1.03); box-shadow:0 10px 24px rgba(255,97,21,.25);}
+  .btn-primary:hover{background:var(--crimson-dark); transform:translateY(-2px) scale(1.03); box-shadow:0 10px 24px rgba(43,59,255,.25);}
   .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
   .btn-ghost:hover{border-color:var(--crimson); color:var(--crimson); transform:translateY(-2px) scale(1.03);}
 
@@ -262,7 +263,8 @@
   .social-row a{font-size:13px; color:var(--ink-dim); font-weight:500;}
   .social-row a:hover{color:var(--crimson);}
 
-  .reveal{opacity:0; transform:translateY(24px);}
+  .page-view.active{animation:fadeIn .4s ease;}
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
 
   /* Narrow phones: tighter side spacing so the video gets more room */
   @media (max-width:640px){
@@ -275,7 +277,7 @@
 
   /* Reduced motion: shorter and calmer, not fully removed */
   @media (prefers-reduced-motion: reduce){
-    *{animation-duration:.4s !important; transition-duration:.2s !important; scroll-behavior:auto !important;}
+    *:not(#preloader){animation-duration:.4s !important; transition-duration:.2s !important; scroll-behavior:auto !important;}
     .btn-primary:hover, .btn-ghost:hover{transform:none !important;}
   }
 </style>
@@ -323,8 +325,8 @@
       <div class="marquee marquee-inline static-line">
         <p class="static-line-text">Edit With Intent &middot; Story First &middot; Lastborn Creative</p>
       </div>
-      <p class="hero-sub reveal">AI music videos for artists. I turn your song into visuals worth watching.</p>
-      <div class="hero-actions reveal">
+      <p class="hero-sub">AI music videos for artists. I turn your song into visuals worth watching.</p>
+      <div class="hero-actions">
         <a href="https://wa.me/2349132449484" target="_blank" class="btn btn-primary">Hire Me on WhatsApp</a>
         <button class="btn btn-ghost" onclick="showPage('home', 'videos')">Watch Music Videos</button>
       </div>
@@ -359,14 +361,14 @@
   <section aria-label="More pages">
     <div class="wrap page-icons">
       <button class="page-icon" onclick="showPage('about')">
-        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#16171A" stroke-width="2.5"/><text x="24" y="32" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#FF6115">?</text></svg>
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#16171A" stroke-width="2.5"/><text x="24" y="32" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#2B3BFF">?</text></svg>
         <span>About</span>
       </button>
       <button class="page-icon" onclick="showPage('process')">
         <svg viewBox="0 0 48 48" fill="none">
-          <circle cx="10" cy="12" r="4" fill="#FF6115"/>
+          <circle cx="10" cy="12" r="4" fill="#2B3BFF"/>
           <circle cx="24" cy="24" r="4" fill="#16171A"/>
-          <circle cx="38" cy="36" r="4" fill="#FF6115"/>
+          <circle cx="38" cy="36" r="4" fill="#2B3BFF"/>
           <path d="M13 15l8 6M27 27l8 6" stroke="#16171A" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
         </svg>
         <span>Process</span>
@@ -454,23 +456,8 @@
   </div>
 </footer>
 
-<script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/Observer.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
-<script src="vendor/gsap/SplitText.min.js"></script>
-<script src="vendor/gsap/ScrollToPlugin.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger, Observer, SplitText, ScrollToPlugin);
-
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// 3.1-second preloader
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const pre = document.getElementById('preloader');
-    gsap.to(pre, { opacity: 0, duration: 0.5, onComplete: () => pre.style.display = 'none' });
-  }, 3100);
-});
 
 // Mobile menu
 const menuToggle = document.getElementById('menuToggle');
@@ -490,11 +477,10 @@ function renderPage(id, scrollToId){
   target.classList.add('active');
   navLinks.classList.remove('open');
   window.scrollTo(0, 0);
-  gsap.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' });
   if (scrollToId) {
     setTimeout(() => {
       const el = document.getElementById(scrollToId);
-      if (el) gsap.to(window, { duration: 0.7, scrollTo: { y: el, offsetY: 70 }, ease: 'power2.inOut' });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
     }, 60);
   }
 }
@@ -510,24 +496,6 @@ function goBack(){
   renderPage(pageHistory[pageHistory.length - 1]);
 }
 
-// Hero headline entrance
-const heroLines = document.querySelectorAll('.hero-display .line1, .hero-display .line2');
-if (heroLines.length) {
-  const splitLines = [];
-  heroLines.forEach(line => {
-    const split = new SplitText(line, { type: 'words' });
-    splitLines.push(split);
-    gsap.set(split.words, { opacity: 0, y: '100%' });
-  });
-  gsap.set('.hero-portrait', { opacity: 0, y: 24 });
-  gsap.set('.hero-sub, .hero-actions', { opacity: 0, y: 16 });
-  gsap.timeline({ delay: 3.4 })
-    .to(splitLines[0].words, { opacity: 1, y: '0%', duration: 0.8, ease: 'expo.out', stagger: 0.06 })
-    .to(splitLines[1].words, { opacity: 1, y: '0%', duration: 0.8, ease: 'expo.out', stagger: 0.06 }, '-=0.55')
-    .to('.hero-portrait', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.6')
-    .to('.hero-sub, .hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, '-=0.5');
-}
-
 // Process
 const steps = [
   ["01","Send Your Song","Send your track, lyrics and any visual ideas. The more context you give, the better the video."],
@@ -539,20 +507,9 @@ const steps = [
 const processList = document.getElementById('processList');
 if (processList) {
   steps.forEach(([num,t,d])=>{
-    processList.innerHTML += `<div class="proc-row reveal"><span class="tc">${num}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
+    processList.innerHTML += `<div class="proc-row"><span class="tc">${num}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
   });
 }
-
-// Reveal on scroll within any active page
-document.querySelectorAll('section').forEach(section => {
-  const items = section.querySelectorAll('.reveal:not(.hero-sub):not(.hero-actions)');
-  if (!items.length) return;
-  gsap.set(items, { opacity: 1, y: 0 });
-  gsap.from(items, {
-    opacity: 0, y: 20, duration: 0.6, ease: 'power2.out', stagger: 0.1,
-    scrollTrigger: { trigger: section, start: 'top 80%' }
-  });
-});
 </script>
 
 <!-- TikTok embed script: loaded once for all videos -->
