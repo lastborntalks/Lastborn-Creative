@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lastborn Creative | Video Editor & Visual Storyteller</title>
-<meta name="description" content="Lastborn Creative. Video editing and visual storytelling across ads, short-form content, storytelling for any niche, and documentary edits.">
+<title>Lastborn Creative | AI Music Videos</title>
+<meta name="description" content="Lastborn Creative. AI music videos for artists, generated with AI and finished by hand.">
 <meta property="og:title" content="Lastborn Creative">
-<meta property="og:description" content="Video editor and visual storyteller. Ads, short-form content, storytelling for any niche, documentary.">
+<meta property="og:description" content="AI music videos for artists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -60,25 +60,26 @@
   /* Preloader: gradient shifts through the site's main colors, crimson dominant */
   #preloader{
     position:fixed; inset:0; z-index:999;
-    background:linear-gradient(120deg, #0D0D12 0%, #FF6115 22%, #FF8547 38%, #FF6115 54%, #0D0D12 72%, #FFFCF4 88%, #0D0D12 100%);
+    background:linear-gradient(120deg, #0D0D12 0%, #2B3BFF 22%, #5C68FF 38%, #2B3BFF 54%, #0D0D12 72%, #FFFCF4 88%, #0D0D12 100%);
     background-size:300% 300%;
-    animation:preloaderShift 4s ease-in-out infinite;
+    animation:preloaderShift 2s ease-in-out infinite, preloaderOut .25s ease .75s forwards;
     display:flex; align-items:center; justify-content:center; flex-direction:column; gap:22px;
   }
   @keyframes preloaderShift{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
+  @keyframes preloaderOut{ to{opacity:0; visibility:hidden;} }
   .spinner{width:44px; height:44px; border-radius:50%; border:3px solid rgba(255,255,255,.25); border-top-color:#fff; animation:spin .9s linear infinite;}
   @keyframes spin{ to{transform:rotate(360deg);} }
   .preloader-word{
     font-family:'Anton',sans-serif; text-transform:uppercase; letter-spacing:.03em;
     font-size:clamp(26px,6vw,44px); color:#fff; text-shadow:0 4px 18px rgba(0,0,0,.35);
     opacity:0; transform:scale(.7) translateY(14px);
-    animation:wordEntrance .6s ease-out .1s forwards;
+    animation:wordEntrance .4s ease-out forwards;
   }
   .preloader-word .pw-inner{display:inline-block; animation:wordTilt 3s ease-in-out .8s infinite;}
   @keyframes wordEntrance{ to{opacity:1; transform:scale(1) translateY(0);} }
   @keyframes wordTilt{ 0%,100%{transform:rotate(0deg);} 50%{transform:rotate(2.5deg);} }
   @media (prefers-reduced-motion: reduce){
-    #preloader{animation:none; background:var(--ink);}
+    #preloader{animation:preloaderOut .25s ease .75s forwards; background:var(--ink);}
     .spinner{animation-duration:1.4s;}
     .preloader-word{animation-duration:.4s;}
     .preloader-word .pw-inner{animation:none;}
@@ -88,7 +89,7 @@
   .page-view{display:none;}
   .page-view.active{display:block;}
   .page-view:not(#page-home){position:relative; padding-top:26px;}
-  .page-view:not(#page-home) > .wrap, .page-view:not(#page-home) .contact-section{position:relative; z-index:1;}
+  .page-view:not(#page-home) > .wrap{position:relative; z-index:1;}
   .page-view:not(#page-home) .section-head{margin-bottom:24px;}
 
   /* Back button */
@@ -105,10 +106,10 @@
   #floatWhatsapp{
     position:fixed; bottom:22px; right:22px; z-index:150;
     width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:var(--crimson); color:#fff; box-shadow:0 10px 24px rgba(255,97,21,.35);
+    background:var(--crimson); color:#fff; box-shadow:0 10px 24px rgba(43,59,255,.35);
     transition:transform .15s ease, box-shadow .15s ease;
   }
-  #floatWhatsapp:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 14px 28px rgba(255,97,21,.4);}
+  #floatWhatsapp:hover{transform:translateY(-3px) scale(1.05); box-shadow:0 14px 28px rgba(43,59,255,.4);}
   #floatWhatsapp svg{width:26px; height:26px;}
   @media (max-width:640px){ #backBtn{top:78px;} #floatWhatsapp{width:50px; height:50px; bottom:16px; right:16px;} }
 
@@ -126,7 +127,7 @@
     border:1.5px solid transparent;
   }
   .btn-primary{background:var(--crimson); color:#fff;}
-  .btn-primary:hover{background:var(--crimson-dark); transform:translateY(-2px) scale(1.03); box-shadow:0 10px 24px rgba(255,97,21,.25);}
+  .btn-primary:hover{background:var(--crimson-dark); transform:translateY(-2px) scale(1.03); box-shadow:0 10px 24px rgba(43,59,255,.25);}
   .btn-ghost{background:transparent; border-color:var(--ink); color:var(--ink);}
   .btn-ghost:hover{border-color:var(--crimson); color:var(--crimson); transform:translateY(-2px) scale(1.03);}
 
@@ -180,12 +181,12 @@
     mask-image:linear-gradient(to bottom, black 85%, transparent 100%);
   }
   @media (max-width:760px){
-    .hero-portrait{position:relative; top:auto; right:auto; margin:32px auto 0; height:auto; width:70%; max-width:340px; display:block;}
+    .hero-portrait{position:relative; top:auto; right:auto; margin:24px auto 0; height:auto; width:46%; max-width:200px; display:block;}
   }
   .hero-sub{max-width:480px; font-size:17px; color:var(--ink-dim); margin:28px 0 0; position:relative; z-index:2;}
   .hero-actions{display:flex; gap:16px; flex-wrap:wrap; position:relative; z-index:2; margin-top:34px;}
 
-  /* Marquee, color-cycling through silver, crimson, white/ink */
+  /* Tagline strip */
   .marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--surface); overflow:hidden; padding:22px 0; text-align:center;}
   .marquee-inline{
     position:relative; left:50%; right:50%; width:100vw; margin-left:-50vw; margin-right:-50vw;
@@ -196,8 +197,25 @@
     color:var(--ink);
   }
 
+  /* AI music videos: phone layout first */
+  .videos-head{text-align:center; margin:0 auto 32px;}
+  .videos-head .eyebrow{justify-content:center;}
+  .videos-head h2{font-size:clamp(34px,8vw,64px);}
+  .video-list{display:flex; flex-direction:column; align-items:center; gap:48px;}
+  .video-item{width:100%; max-width:605px; min-width:0; text-align:center;}
+  .video-item h3{font-size:clamp(20px,5.5vw,26px);}
+  .video-artist{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--crimson); margin-top:6px;}
+  /* Lets the TikTok player shrink to fit small screens */
+  .video-item .tiktok-embed{width:100% !important; min-width:0 !important; margin:14px auto 0 !important;}
+  .video-item .tiktok-embed section{padding:0;}
+  .video-fallback{display:inline-block; margin-top:14px; font-size:14px; font-weight:600; color:var(--crimson); text-decoration:underline;}
+  @media (min-width:900px){
+    .video-list{flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:flex-start;}
+    .video-item{width:calc(50% - 24px);}
+  }
+
   /* Page-switch icon row (Home page only) */
-  .page-icons{display:flex; gap:40px; flex-wrap:wrap; margin-top:44px; padding-bottom:56px;}
+  .page-icons{display:flex; gap:40px; flex-wrap:wrap; justify-content:center;}
   .page-icon{display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer; background:none; border:none; font-family:inherit;}
   .page-icon svg{width:50px; height:50px;}
   .page-icon span{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink);}
@@ -211,54 +229,7 @@
   .about-copy p{color:var(--ink-dim); font-size:16.5px; margin-bottom:18px; max-width:520px;}
   .principles{list-style:none; margin-top:28px; border-top:1px solid var(--line);}
   .principles li{display:flex; gap:20px; padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline;}
-  .principles .num{display:none;}
   .principles p{color:var(--ink); font-size:16px; font-weight:500;}
-
-  /* Bento work grid */
-  .bento{display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:220px; gap:18px; grid-auto-flow:dense;}
-  .work-collection{margin-bottom:48px;}
-  .work-collection:last-child{margin-bottom:0;}
-  .collection-title{
-    font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px; letter-spacing:.08em;
-    text-transform:uppercase; color:var(--ink-dim); margin-bottom:16px; padding-bottom:10px;
-    border-bottom:1px solid var(--line);
-  }
-  .bento .tile{grid-column:span 1; grid-row:span 1;}
-  .bento .tile.featured{grid-column:span 2; grid-row:span 2;}
-  @media (max-width:820px){
-    .bento{grid-template-columns:1fr 1fr;}
-    .bento .tile.featured{grid-column:span 2; grid-row:span 2;}
-  }
-  @media (max-width:560px){
-    .bento{grid-template-columns:1fr; grid-auto-rows:300px;}
-    .bento .tile.featured{grid-column:span 1; grid-row:span 1;}
-  }
-  .tile{
-    position:relative; border-radius:10px; overflow:hidden; background:var(--ink);
-    border:1px solid var(--line); display:flex; align-items:flex-end;
-    transition:transform .3s ease, box-shadow .3s ease;
-  }
-  .tile-bg{position:absolute; inset:0; background:linear-gradient(150deg,#24242B,var(--ink)); transition:transform .4s ease;}
-  .tile::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.1) 55%, transparent 80%);}
-  .tile-body{position:relative; z-index:2; padding:22px; color:#fff; width:100%;}
-  .tile-cat{font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:11px; color:var(--crimson-hi); text-transform:uppercase; letter-spacing:.06em;}
-  .tile-body h3{color:#fff; font-size:19px; margin:6px 0 4px;}
-  .tile-body p{color:rgba(255,255,255,.7); font-size:13.5px; margin-bottom:10px;}
-  .tile-link{font-size:13px; font-weight:600; color:#fff; display:inline-flex; align-items:center; gap:6px;}
-  .tile-link::after{content:"→"; transition:transform .2s ease;}
-  .tile:hover{transform:translateY(-4px) scale(1.015); box-shadow:0 18px 34px -16px rgba(13,13,18,.35);}
-  .tile:hover .tile-link::after{transform:translateX(4px);}
-  .tile:hover .tile-bg{transform:scale(1.04);}
-
-  /* Services: simple list of rows, no cards */
-  .svc-grid{border-top:1px solid var(--line);}
-  .svc-card{
-    display:flex; flex-direction:column; gap:6px;
-    padding:24px 0; border-bottom:1px solid var(--line);
-  }
-  .svc-icon{display:none;}
-  .svc-card h3{font-size:18px;}
-  .svc-card p{font-size:14.5px; color:var(--ink-dim);}
 
   /* Process */
   .process-list{border-top:1px solid var(--line);}
@@ -292,14 +263,22 @@
   .social-row a{font-size:13px; color:var(--ink-dim); font-weight:500;}
   .social-row a:hover{color:var(--crimson);}
 
-  .reveal{opacity:0; transform:translateY(24px);}
+  .page-view.active{animation:fadeIn .4s ease;}
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  /* Narrow phones: tighter side spacing so the video gets more room */
+  @media (max-width:640px){
+    .wrap, .hero-inner{padding:0 16px;}
+    nav{padding:20px 16px;}
+    .hero{padding-top:36px;}
+    .marquee-inline{margin-top:24px;}
+    .contact-section{margin:0 16px;}
+  }
 
   /* Reduced motion: shorter and calmer, not fully removed */
   @media (prefers-reduced-motion: reduce){
-    *{animation-duration:.4s !important; transition-duration:.2s !important; scroll-behavior:auto !important;}
-    .marquee-track{animation-duration:90s !important;}
-    .marquee-track span{animation:none !important; color:var(--ink) !important;}
-    .btn-primary:hover, .btn-ghost:hover, .tile:hover, .svc-card:hover{transform:none !important;}
+    *:not(#preloader){animation-duration:.4s !important; transition-duration:.2s !important; scroll-behavior:auto !important;}
+    .btn-primary:hover, .btn-ghost:hover{transform:none !important;}
   }
 </style>
 </head>
@@ -323,14 +302,13 @@
   <nav>
     <button class="logo" onclick="showPage('home')">Lastborn<span class="sub">Creative</span></button>
     <ul class="nav-links" id="navLinks">
-      <li><button onclick="showPage('work')">Work</button></li>
+      <li><button onclick="showPage('home', 'videos')">Music Videos</button></li>
       <li><button onclick="showPage('about')">About</button></li>
-      <li><button onclick="showPage('services')">Services</button></li>
       <li><button onclick="showPage('process')">Process</button></li>
-      <li><button onclick="showPage('work', 'contact')">Contact</button></li>
+      <li><button onclick="showPage('home', 'contact')">Contact</button></li>
     </ul>
     <div class="nav-cta">
-      <button class="btn-nav" onclick="showPage('work', 'contact')">Hire Me</button>
+      <button class="btn-nav" onclick="showPage('home', 'contact')">Hire Me</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -339,7 +317,7 @@
 <div id="page-home" class="page-view active">
   <section class="hero" id="home">
     <div class="hero-inner">
-      <div class="hero-eyebrow">Video Editor</div>
+      <div class="hero-eyebrow">AI Music Videos</div>
       <h1 class="hero-display" id="heroDisplay"><span class="line1">Lastborn</span><br><span class="line2">Creative</span></h1>
       <div class="hero-stage">
         <img src="images/hero-portrait.webp" alt="Portrait of Lastborntalks, founder of Lastborn Creative" class="hero-portrait">
@@ -347,43 +325,67 @@
       <div class="marquee marquee-inline static-line">
         <p class="static-line-text">Edit With Intent &middot; Story First &middot; Lastborn Creative</p>
       </div>
-      <p class="hero-sub reveal">Ads, short-form content, storytelling for any niche, and documentary edits. I turn raw footage into videos worth watching.</p>
-      <div class="hero-actions reveal">
+      <p class="hero-sub">AI music videos for artists. I turn your song into visuals worth watching.</p>
+      <div class="hero-actions">
         <a href="https://wa.me/2349132449484" target="_blank" class="btn btn-primary">Hire Me on WhatsApp</a>
-        <button class="btn btn-ghost" onclick="showPage('work')">View My Work</button>
+        <button class="btn btn-ghost" onclick="showPage('home', 'videos')">Watch Music Videos</button>
       </div>
-      <div class="page-icons reveal">
-        <button class="page-icon" onclick="showPage('about')">
-          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#16171A" stroke-width="2.5"/><text x="24" y="32" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#FF6115">?</text></svg>
-          <span>About</span>
-        </button>
-        <button class="page-icon" onclick="showPage('work')">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="6" y="30" width="36" height="4" rx="2" fill="#16171A"/>
-            <circle cx="20" cy="15" r="5" fill="#16171A"/>
-            <path d="M12 30v-3a8 8 0 0 1 16 0v3" stroke="#16171A" stroke-width="2.5" fill="none"/>
-            <rect x="30" y="20" width="12" height="9" rx="1.5" fill="#FF6115"/>
-            <rect x="33" y="17" width="6" height="4" rx="1" fill="#FF6115"/>
-          </svg>
-          <span>Work</span>
-        </button>
-        <button class="page-icon" onclick="showPage('services')">
-          <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="24" r="10" stroke="#16171A" stroke-width="2.5"/>
-            <circle cx="24" cy="24" r="3.5" fill="#FF6115"/>
-            <path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4" stroke="#16171A" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-          <span>Services</span>
-        </button>
-        <button class="page-icon" onclick="showPage('process')">
-          <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="10" cy="12" r="4" fill="#FF6115"/>
-            <circle cx="24" cy="24" r="4" fill="#16171A"/>
-            <circle cx="38" cy="36" r="4" fill="#FF6115"/>
-            <path d="M13 15l8 6M27 27l8 6" stroke="#16171A" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
-          </svg>
-          <span>Process</span>
-        </button>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <div class="section-head videos-head">
+        <div class="eyebrow">Featured Work</div>
+        <h2>AI Music Videos</h2>
+      </div>
+
+      <div class="video-list">
+
+        <!-- ===== VIDEO BLOCK START =====
+             To add a video: copy from VIDEO BLOCK START to VIDEO BLOCK END,
+             paste it below, then change the title, artist, cite link, data-video-id and the TikTok link under the video.
+             Do NOT paste TikTok's script line again. It is already at the bottom. -->
+        <article class="video-item">
+          <h3>Slaves to the Pharmaceuticals</h3>
+          <p class="video-artist">Artist: Benzow</p>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@lastborntalks/video/7693114854583880978" data-video-id="7693114854583880978" style="max-width: 605px; min-width: 325px;"><section></section></blockquote>
+          <a class="video-fallback" href="https://www.tiktok.com/@lastborntalks/video/7693114854583880978" target="_blank" rel="noopener">Video not loading? Watch it on TikTok &rarr;</a>
+        </article>
+        <!-- ===== VIDEO BLOCK END ===== -->
+
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="More pages">
+    <div class="wrap page-icons">
+      <button class="page-icon" onclick="showPage('about')">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21" stroke="#16171A" stroke-width="2.5"/><text x="24" y="32" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#2B3BFF">?</text></svg>
+        <span>About</span>
+      </button>
+      <button class="page-icon" onclick="showPage('process')">
+        <svg viewBox="0 0 48 48" fill="none">
+          <circle cx="10" cy="12" r="4" fill="#2B3BFF"/>
+          <circle cx="24" cy="24" r="4" fill="#16171A"/>
+          <circle cx="38" cy="36" r="4" fill="#2B3BFF"/>
+          <path d="M13 15l8 6M27 27l8 6" stroke="#16171A" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/>
+        </svg>
+        <span>Process</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-section">
+      <div class="contact-inner">
+        <div class="eyebrow" style="justify-content:center;">Contact</div>
+        <h2>Have A Song That Needs A Video?</h2>
+        <p>Send a message on WhatsApp or email, tell me about your track, and let's talk.</p>
+        <div class="contact-actions">
+          <a href="https://wa.me/2349132449484" target="_blank" class="btn btn-primary">Hire Me on WhatsApp</a>
+          <a href="mailto:itzchisom101@gmail.com" class="btn btn-ghost-light">Email Instead</a>
+        </div>
       </div>
     </div>
   </section>
@@ -397,8 +399,8 @@
         <h2>Story Before Effects</h2>
       </div>
       <div class="about-copy">
-        <p>Lastborn Creative is a video editing practice built around one idea: the edit is where a story actually gets made. Raw footage is only half the work, pacing, sound, and structure are the other half.</p>
-        <p>My range spans product and business ads, short-form content built for retention, narrative storytelling, and documentary-style coverage, adapting the craft to whatever the footage and the client actually need. Talking-head editing is still a growing part of my practice, not yet a specialty.</p>
+        <p>Lastborn Creative makes AI music videos built around one idea: the edit is where a story actually gets made. Generated footage is only half the work, pacing, sound, and structure are the other half.</p>
+        <p>Every video is shaped around the track, with AI-generated visuals that are edited and finished by hand.</p>
         <ul class="principles">
           <li><p>Hook in the first two seconds.</p></li>
           <li><p>Sound is half the edit.</p></li>
@@ -410,50 +412,14 @@
   </section>
 </div>
 
-<div id="page-services" class="page-view">
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Services</div>
-        <h2>What I Do</h2>
-      </div>
-      <div class="svc-grid" id="svcGrid"></div>
-    </div>
-  </section>
-</div>
-
 <div id="page-process" class="page-view">
   <section id="process">
     <div class="wrap">
       <div class="section-head">
         <div class="eyebrow">Process</div>
-        <h2>How A Project Comes Together</h2>
+        <h2>How A Music Video Comes Together</h2>
       </div>
       <div class="process-list" id="processList"></div>
-    </div>
-  </section>
-</div>
-
-<div id="page-work" class="page-view">
-  <section id="work" aria-label="Work">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Work</div>
-      </div>
-      <div id="bentoGrid"></div>
-    </div>
-  </section>
-  <section id="contact">
-    <div class="contact-section">
-      <div class="contact-inner">
-        <div class="eyebrow" style="justify-content:center;">Contact</div>
-        <h2>Have Footage Worth Editing?</h2>
-        <p>Send a message on WhatsApp or email, tell me about the project, and let's talk.</p>
-        <div class="contact-actions">
-          <a href="https://wa.me/2349132449484" target="_blank" class="btn btn-primary">Hire Me on WhatsApp</a>
-          <a href="mailto:itzchisom101@gmail.com" class="btn btn-ghost-light">Email Instead</a>
-        </div>
-      </div>
     </div>
   </section>
 </div>
@@ -463,15 +429,15 @@
     <div class="footer-top">
       <div class="footer-brand">
         <button class="logo" onclick="showPage('home')">Lastborn<span class="sub">Creative</span></button>
-        <p>Video editor and visual storyteller. Ads, short-form content, storytelling for any niche, and documentary edits.</p>
+        <p>AI music videos for artists.</p>
       </div>
       <div class="footer-cols">
         <div class="footer-col">
           <h5>Navigate</h5>
-          <button onclick="showPage('work')">Work</button>
+          <button onclick="showPage('home','videos')">Music Videos</button>
           <button onclick="showPage('about')">About</button>
-          <button onclick="showPage('services')">Services</button>
-          <button onclick="showPage('work','contact')">Contact</button>
+          <button onclick="showPage('process')">Process</button>
+          <button onclick="showPage('home','contact')">Contact</button>
         </div>
         <div class="footer-col">
           <h5>Connect</h5>
@@ -490,23 +456,8 @@
   </div>
 </footer>
 
-<script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/Observer.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
-<script src="vendor/gsap/SplitText.min.js"></script>
-<script src="vendor/gsap/ScrollToPlugin.min.js"></script>
 <script>
-gsap.registerPlugin(ScrollTrigger, Observer, SplitText, ScrollToPlugin);
-
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// 3.1-second preloader
-window.addEventListener('load', () => {
-  setTimeout(() => {
-    const pre = document.getElementById('preloader');
-    gsap.to(pre, { opacity: 0, duration: 0.5, onComplete: () => pre.style.display = 'none' });
-  }, 3100);
-});
 
 // Mobile menu
 const menuToggle = document.getElementById('menuToggle');
@@ -526,11 +477,10 @@ function renderPage(id, scrollToId){
   target.classList.add('active');
   navLinks.classList.remove('open');
   window.scrollTo(0, 0);
-  gsap.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: 'power2.out' });
   if (scrollToId) {
     setTimeout(() => {
       const el = document.getElementById(scrollToId);
-      if (el) gsap.to(window, { duration: 0.7, scrollTo: { y: el, offsetY: 70 }, ease: 'power2.inOut' });
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
     }, 60);
   }
 }
@@ -546,104 +496,23 @@ function goBack(){
   renderPage(pageHistory[pageHistory.length - 1]);
 }
 
-// Hero headline entrance
-const heroLines = document.querySelectorAll('.hero-display .line1, .hero-display .line2');
-if (heroLines.length) {
-  const splitLines = [];
-  heroLines.forEach(line => {
-    const split = new SplitText(line, { type: 'words' });
-    splitLines.push(split);
-    gsap.set(split.words, { opacity: 0, y: '100%' });
-  });
-  gsap.set('.hero-portrait', { opacity: 0, y: 24 });
-  gsap.set('.hero-sub, .hero-actions, .page-icons', { opacity: 0, y: 16 });
-  gsap.timeline({ delay: 3.4 })
-    .to(splitLines[0].words, { opacity: 1, y: '0%', duration: 0.8, ease: 'expo.out', stagger: 0.06 })
-    .to(splitLines[1].words, { opacity: 1, y: '0%', duration: 0.8, ease: 'expo.out', stagger: 0.06 }, '-=0.55')
-    .to('.hero-portrait', { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }, '-=0.6')
-    .to('.hero-sub, .hero-actions', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.1 }, '-=0.5')
-    .to('.page-icons', { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, '-=0.3');
-}
-
-// Services data
-const services = [
-  ["▲","Business & Product Ad Videos","Commercials built around a hook, a story, and a clear payoff, turning a product or service into something worth stopping for."],
-  ["▣","Short-Form Content For Growth","Reels, TikTok, and Shorts edited for retention, built to grow the account behind them, and adaptable to any niche or brand voice."],
-  ["◐","AI-Assisted Commercial Production","Concept ads and cinematic product visuals built with AI-generated footage, edited and finished by hand, for clients who want to test a bigger idea before a full shoot."]
-];
-const svcGrid = document.getElementById('svcGrid');
-if (svcGrid) {
-  services.forEach(([icon,title,desc])=>{
-    svcGrid.innerHTML += `<div class="svc-card reveal"><div class="svc-icon">${icon}</div><h3>${title}</h3><p>${desc}</p></div>`;
-  });
-}
-
-// Work data: real projects only, grouped into collections by category
-const projects = [
-  { title:"Artist Music Video", cat:"Music Videos", desc:"A music video created and edited for an artist, from concept to final cut.", link:"https://vm.tiktok.com/ZSbWwVPAx/", featured:true },
-  { title:"Coca-Cola Concept Ad", cat:"Business & Product Ads", desc:"A multi-scene concept ad following Coca-Cola across four countries, AI-assisted clip generation with the final edit, transitions, and pacing done by hand.", link:"https://www.facebook.com/reel/2613210785748929/?app=fbl", featured:true },
-  { title:"Perfume & Chai Product Ad", cat:"Business & Product Ads", desc:"A product ad made for Perfume & Chai, a UK-based business.", link:"https://www.facebook.com/share/v/1BrxpnkFv9/", featured:false },
-  { title:"GOLI Product Ad", cat:"Business & Product Ads", desc:"A product ad built around a clear hook and a fast, benefit-first pitch.", link:"https://vm.tiktok.com/ZSVoGkkEK/", featured:false },
-  { title:"ODI'S CHOICE Toilet Cleaner Ad", cat:"Business & Product Ads", desc:"A story-driven product ad. A woman finds her toilet dirty, orders the product, and the germs and dirt are shown being flushed away after use.", link:"https://vm.tiktok.com/ZSVoGmfYU/", featured:false },
-  { title:"The Rise Of Rome", cat:"Storytelling", desc:"A long-form YouTube documentary-style piece on the rise of Rome, researched, scripted, and edited start to finish.", link:"https://youtu.be/FX6cboVyu6k?si=zDuOBUwLz5ftk4QG", featured:true },
-  { title:"Short-Form Storytelling", cat:"Storytelling", desc:"A short-form storytelling piece in the horror niche, showing how the same approach adapts to any niche or brand voice.", link:"https://vm.tiktok.com/ZSVoGnEHj/", featured:false },
-  { title:"2D Storytelling Animation", cat:"Storytelling", desc:"A 2D animated piece, using animated visuals rather than live footage to tell the story.", link:"https://vm.tiktok.com/ZSqHep4Lx/", featured:false },
-  { title:"Editorial Paper-Cut Animation", cat:"Storytelling", desc:"An editorial-style paper-cut animation, short-form storytelling built around visual metaphor and pacing.", link:"https://youtube.com/shorts/xDvP76AeMSA?si=aTgzuAAV41OTuYWD", featured:false },
-  { title:"Talking-Head Video", cat:"Talking-Head", desc:"A talking-head video, one person speaking directly to camera, edited for pacing and delivery.", link:"https://youtu.be/ckSHAeX6rUQ?si=h9ULhAS75XlJHTPh", featured:false }
-];
-const bentoGrid = document.getElementById('bentoGrid');
-if (bentoGrid) {
-  const groups = {};
-  projects.forEach(p => { (groups[p.cat] = groups[p.cat] || []).push(p); });
-  Object.keys(groups).forEach(catName => {
-    const items = groups[catName];
-    let tilesHtml = '';
-    items.forEach(p => {
-      const isFeatured = items.length === 1 ? true : p.featured;
-      tilesHtml += `
-        <a href="${p.link}" target="_blank" rel="noopener" class="tile reveal${isFeatured ? ' featured' : ''}">
-          <div class="tile-bg"></div>
-          <div class="tile-body">
-            <span class="tile-cat">${p.cat}</span>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
-            <span class="tile-link">Watch Project</span>
-          </div>
-        </a>`;
-    });
-    bentoGrid.innerHTML += `
-      <div class="work-collection">
-        <h3 class="collection-title">${catName}</h3>
-        <div class="bento">${tilesHtml}</div>
-      </div>`;
-  });
-}
-
 // Process
 const steps = [
-  ["01","Send Your Project","Upload your footage and explain your vision. The more context you give, the better the edit."],
-  ["02","Planning","We discuss editing style, goals, platform, and delivery timeline before anything is cut."],
-  ["03","Editing","Professional editing with attention to storytelling, pacing, audio, captions, and overall presentation."],
+  ["01","Send Your Song","Send your track, lyrics and any visual ideas. The more context you give, the better the video."],
+  ["02","Planning","We discuss visual style, goals, platform, and delivery timeline before anything is made."],
+  ["03","Creating & Editing","AI-generated visuals, edited by hand with attention to storytelling, pacing, captions, and overall presentation."],
   ["04","Review","You receive a preview, request revisions if needed, and we refine until it's right."],
   ["05","Delivery","You receive the final high-quality video, exported in your preferred format."]
 ];
 const processList = document.getElementById('processList');
 if (processList) {
   steps.forEach(([num,t,d])=>{
-    processList.innerHTML += `<div class="proc-row reveal"><span class="tc">${num}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
+    processList.innerHTML += `<div class="proc-row"><span class="tc">${num}</span><div><h3>${t}</h3><p>${d}</p></div></div>`;
   });
 }
-
-// Reveal on scroll within any active page
-document.querySelectorAll('section').forEach(section => {
-  const items = section.querySelectorAll('.reveal:not(.hero-sub):not(.hero-actions)');
-  if (!items.length) return;
-  gsap.set(items, { opacity: 1, y: 0 });
-  gsap.from(items, {
-    opacity: 0, y: 20, duration: 0.6, ease: 'power2.out', stagger: 0.1,
-    scrollTrigger: { trigger: section, start: 'top 80%' }
-  });
-});
 </script>
+
+<!-- TikTok embed script: loaded once for all videos -->
+<script async src="https://www.tiktok.com/embed.js"></script>
 </body>
 </html>
